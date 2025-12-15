@@ -73,7 +73,6 @@ function getdata(index){
     let realid = index - 1 ;
     const rawdata = localStorage.getItem("Data");
     const realdata = JSON.parse(rawdata);
-    console.log(realdata[realid]);
     const code = realdata[realid].code;
     const tittle = realdata[realid].tittle;
     const tags = realdata[realid].tags;
@@ -81,19 +80,31 @@ function getdata(index){
 
 
     function addDatatomodal(){
-        console.log(`${tittle}`);
-        console.log(`${tags}`);
-        console.log(`${lang}`);
-        console.log(`${code}`);
+
+        const Dtittle  = document.getElementById("Dtittle");
+        const Dcode = document.getElementById("DcodeShow");
+        const Dtags = document.getElementById("Dtags");
+        const Dlang = document.getElementById("Dlang");
+
+        Dtittle.textContent = tittle;
+        Dcode.textContent = code;
+        Dtags.textContent = tags;
+        Dlang.textContent = lang;
+
     }
     addDatatomodal();
     showmodal();
 }
 
-// making dat modal visible or invisible
+// making data modal visible or invisible
 
 function showmodal(){
     const modalcont = document.querySelector(".modalcontainer");
     modalcont.style.removeProperty('display');
     modalcont.style.display = 'flex';
+}
+
+document.querySelector(`#closedil`).onclick = () => {
+    const modalcont = document.querySelector(".modalcontainer");
+    modalcont.style.removeProperty('display');
 }
